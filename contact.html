@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Kontakt — NORR Kafeteria Stockholm</title>
+  <meta name="description" content="Kontakta NORR Kafeteria i Stockholm. Hitta oss, ring oss eller skicka ett meddelande."/>
+  <meta name="robots" content="index,follow"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .contact-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(2rem,6vw,6rem);align-items:start;}
+    @media(max-width:900px){.contact-layout{grid-template-columns:1fr;}}
+    .contact-img-stack{position:relative;}
+    .contact-img-main img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;}
+    .contact-img-overlay{position:absolute;bottom:-1.5rem;right:-1.5rem;width:52%;aspect-ratio:1;overflow:hidden;border:4px solid var(--navy);}
+    .contact-img-overlay img{width:100%;height:100%;object-fit:cover;}
+    @media(max-width:768px){.contact-img-overlay{display:none;}}
+    .form-card{background:var(--glass);border:1px solid var(--glass-b);padding:clamp(2rem,5vw,3.5rem);}
+    .form-group{margin-bottom:1.4rem;}
+    .form-label{display:block;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.55rem;}
+    .form-input,.form-select,.form-textarea{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--glass-b);color:var(--cream);padding:.8rem 1rem;font-family:var(--font-sans);font-size:.85rem;outline:none;transition:border-color .2s;}
+    .form-input:focus,.form-textarea:focus{border-color:var(--gold);}
+    .form-textarea{resize:vertical;min-height:130px;}
+    .form-success{display:none;text-align:center;padding:3rem 1rem;}
+    .form-success-icon{font-size:3rem;margin-bottom:1rem;}
+    .form-success h3{font-family:var(--font-serif);font-size:1.8rem;color:var(--gold);margin-bottom:.8rem;}
+    .contact-detail-row{display:flex;flex-direction:column;gap:1.8rem;margin-top:2.5rem;}
+    .contact-detail{display:flex;gap:1.2rem;align-items:flex-start;}
+    .contact-detail-icon{width:42px;height:42px;border:1px solid var(--gold-dim);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;margin-top:.1rem;}
+    .contact-detail-title{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem;}
+    .contact-detail-val{font-size:.85rem;color:var(--cream-dim);line-height:1.65;}
+    /* MAP PLACEHOLDER */
+    .map-placeholder{position:relative;overflow:hidden;}
+    .map-placeholder img{width:100%;height:420px;object-fit:cover;opacity:.45;filter:grayscale(60%);}
+    .map-placeholder::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,var(--navy) 0%,transparent 20%,transparent 80%,var(--navy) 100%);}
+    .map-pin{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);z-index:2;text-align:center;}
+    .map-pin-dot{width:18px;height:18px;border-radius:50%;background:var(--gold);margin:0 auto;box-shadow:0 0 0 6px rgba(201,168,76,.25);}
+    .map-pin-label{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-top:.6rem;white-space:nowrap;}
+    .social-row{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;}
+    .social-link{display:flex;align-items:center;gap:.6rem;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cream-dim);text-decoration:none;padding:.65rem 1.2rem;border:1px solid var(--glass-b);transition:all .25s;}
+    .social-link:hover{border-color:var(--gold);color:var(--gold);}
+  </style>
+</head>
+<body>
+  <div class="site-bg"></div>
+  <div class="particles"></div>
+  <nav id="navbar">
+    <a class="nav-logo" href="index.html">NORR<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-sv="Hem" data-en="Home">Hem</a></li>
+      <li><a href="menu.html" data-sv="Meny" data-en="Menu">Meny</a></li>
+      <li><a href="gallery.html" data-sv="Galleri" data-en="Gallery">Galleri</a></li>
+      <li><a href="about.html" data-sv="Om oss" data-en="About">Om oss</a></li>
+      <li><a href="reservation.html" data-sv="Boka bord" data-en="Book table">Boka bord</a></li>
+      <li><a href="events.html" data-sv="Evenemang" data-en="Events">Evenemang</a></li>
+      <li><a href="contact.html" class="active" data-sv="Kontakt" data-en="Contact">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-toggle"><button class="lang-btn" data-lang="sv">SV</button><button class="lang-btn" data-lang="en">EN</button></div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html">Hem</a><a href="menu.html">Meny</a><a href="gallery.html">Galleri</a>
+    <a href="about.html">Om oss</a><a href="events.html">Evenemang</a><a href="contact.html">Kontakt</a>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=1600&q=80" alt="Kontakt"/></div>
+    <div>
+      <span class="gold-rule"></span>
+      <p class="section-label" data-sv="Hitta oss" data-en="Find us">Hitta oss</p>
+      <h1 data-sv="<em>Kontakt</em>" data-en="<em>Contact</em>"><em>Kontakt</em></h1>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="contact-layout">
+      <!-- LEFT -->
+      <div>
+        <div class="contact-img-stack reveal">
+          <div class="contact-img-main"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=900&q=80" alt="NORR kafé"/></div>
+          <div class="contact-img-overlay"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&q=80" alt="Espresso"/></div>
+        </div>
+        <div class="contact-detail-row reveal">
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div>
+              <div class="contact-detail-title" data-sv="Adress" data-en="Address">Adress</div>
+              <div class="contact-detail-val" data-sv="Stockholm — exakt adress meddelas snart<br>Sverige" data-en="Stockholm — exact address coming soon<br>Sweden">Stockholm — exakt adress meddelas snart<br>Sverige</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">🕖</div>
+            <div>
+              <div class="contact-detail-title" data-sv="Öppettider" data-en="Opening Hours">Öppettider</div>
+              <div class="contact-detail-val" data-sv="Måndag–Fredag: 07:00–18:00<br>Lördag–Söndag: 08:00–17:00" data-en="Monday–Friday: 07:00–18:00<br>Saturday–Sunday: 08:00–17:00">Måndag–Fredag: 07:00–18:00<br>Lördag–Söndag: 08:00–17:00</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">✉️</div>
+            <div>
+              <div class="contact-detail-title" data-sv="E-post" data-en="Email">E-post</div>
+              <div class="contact-detail-val">hej@norrsthlm.se<br>bokningar@norrsthlm.se</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div>
+              <div class="contact-detail-title" data-sv="Telefon" data-en="Phone">Telefon</div>
+              <div class="contact-detail-val">+46 (0)8 000 00 00</div>
+            </div>
+          </div>
+        </div>
+        <div class="social-row reveal">
+          <a class="social-link" href="#">ig — @norrsthlm</a>
+          <a class="social-link" href="#">fb — NORR Kafeteria</a>
+          <a class="social-link" href="#">in — NORR Stockholm</a>
+        </div>
+      </div>
+
+      <!-- RIGHT: FORM -->
+      <div class="reveal">
+        <div class="form-card">
+          <p class="section-label" style="margin-bottom:2rem;" data-sv="Skicka ett meddelande" data-en="Send a message">Skicka ett meddelande</p>
+          <div id="contactForm">
+            <div class="form-group">
+              <label class="form-label" data-sv="Namn" data-en="Name">Namn</label>
+              <input type="text" class="form-input" placeholder="Emma Lindqvist"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-sv="E-post" data-en="Email">E-post</label>
+              <input type="email" class="form-input" placeholder="din@email.se"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-sv="Ämne" data-en="Subject">Ämne</label>
+              <input type="text" class="form-input" data-sv-placeholder="Vad gäller det?" data-en-placeholder="What is it about?" placeholder="Vad gäller det?"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-sv="Meddelande" data-en="Message">Meddelande</label>
+              <textarea class="form-textarea" data-sv-placeholder="Skriv ditt meddelande här..." data-en-placeholder="Write your message here..." placeholder="Skriv ditt meddelande här..."></textarea>
+            </div>
+            <button class="btn-gold" style="width:100%;justify-content:center;" onclick="submitContact()">
+              <span data-sv="Skicka meddelande" data-en="Send message">Skicka meddelande</span>
+            </button>
+          </div>
+          <div class="form-success" id="contactSuccess">
+            <div class="form-success-icon">☕</div>
+            <h3 data-sv="Tack!" data-en="Thank you!">Tack!</h3>
+            <p data-sv="Ditt meddelande är skickat. Vi återkommer inom 24 timmar." data-en="Your message has been sent. We will reply within 24 hours.">Ditt meddelande är skickat. Vi återkommer inom 24 timmar.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP WITH PHOTO BACKGROUND -->
+  <div class="map-placeholder reveal" style="margin:0 0 clamp(4rem,8vw,6rem);">
+    <img src="https://images.unsplash.com/photo-1587385789097-0197a7fbd179?w=1600&q=60" alt="Stockholm karta vy"/>
+    <div class="map-pin">
+      <div class="map-pin-dot"></div>
+      <div class="map-pin-label">NORR — Stockholm</div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <section class="section" style="padding-top:0;">
+    <div style="text-align:center;margin-bottom:3rem;">
+      <span class="gold-rule" style="margin:0 auto 1.5rem;"></span>
+      <p class="section-label reveal" data-sv="Vanliga frågor" data-en="Frequently asked questions">Vanliga frågor</p>
+      <h2 class="section-title reveal" style="margin:0 auto;" data-sv="<em>FAQ</em>" data-en="<em>FAQ</em>"><em>FAQ</em></h2>
+    </div>
+    <div style="max-width:720px;margin:0 auto;" class="reveal">
+      <details style="border-bottom:1px solid var(--glass-b);padding:1.4rem 0;">
+        <summary style="font-family:var(--font-serif);font-size:1.1rem;color:var(--cream);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;" data-sv="Har ni vegetariska och veganska alternativ?" data-en="Do you have vegetarian and vegan options?">Har ni vegetariska och veganska alternativ? <span style="color:var(--gold);">+</span></summary>
+        <p style="margin-top:1rem;font-size:.83rem;color:var(--cream-dim);line-height:1.8;" data-sv="Ja! Vår meny är till stor del växtbaserad. Vi märker tydligt alla rätter med veganskt, glutenfritt och laktosfritt alternativ." data-en="Yes! Our menu is largely plant-based. We clearly mark all dishes with vegan, gluten-free and lactose-free options.">Ja! Vår meny är till stor del växtbaserad. Vi märker tydligt alla rätter med veganskt, glutenfritt och laktosfritt alternativ.</p>
+      </details>
+      <details style="border-bottom:1px solid var(--glass-b);padding:1.4rem 0;">
+        <summary style="font-family:var(--font-serif);font-size:1.1rem;color:var(--cream);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;" data-sv="Kan man ta med hund?" data-en="Can I bring a dog?">Kan man ta med hund? <span style="color:var(--gold);">+</span></summary>
+        <p style="margin-top:1rem;font-size:.83rem;color:var(--cream-dim);line-height:1.8;" data-sv="Hundar välkomnas utomhus på vår uteservering. Inomhus är vi tyvärr inte hundvänliga av hygienskäl." data-en="Dogs are welcome outdoors on our terrace. Indoors we unfortunately cannot allow dogs for hygiene reasons.">Hundar välkomnas utomhus på vår uteservering. Inomhus är vi tyvärr inte hundvänliga av hygienskäl.</p>
+      </details>
+      <details style="border-bottom:1px solid var(--glass-b);padding:1.4rem 0;">
+        <summary style="font-family:var(--font-serif);font-size:1.1rem;color:var(--cream);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;" data-sv="Finns det WiFi?" data-en="Is there WiFi?">Finns det WiFi? <span style="color:var(--gold);">+</span></summary>
+        <p style="margin-top:1rem;font-size:.83rem;color:var(--cream-dim);line-height:1.8;" data-sv="Ja, gratis WiFi finns för alla gäster. Lösenord fås vid beställning." data-en="Yes, free WiFi is available for all guests. Password is provided upon ordering.">Ja, gratis WiFi finns för alla gäster. Lösenord fås vid beställning.</p>
+      </details>
+      <details style="padding:1.4rem 0;">
+        <summary style="font-family:var(--font-serif);font-size:1.1rem;color:var(--cream);cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;" data-sv="Kan vi boka hela lokalen?" data-en="Can we book the whole venue?">Kan vi boka hela lokalen? <span style="color:var(--gold);">+</span></summary>
+        <p style="margin-top:1rem;font-size:.83rem;color:var(--cream-dim);line-height:1.8;" data-sv="Ja! Vi tar emot privatbokningar för upp till 40 personer. Kontakta oss via formuläret ovan eller skicka ett mail till bokningar@norrsthlm.se." data-en="Yes! We accept private bookings for up to 40 people. Contact us via the form above or email bokningar@norrsthlm.se.">Ja! Vi tar emot privatbokningar för upp till 40 personer. Kontakta oss via formuläret ovan eller skicka ett mail till bokningar@norrsthlm.se.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand">NORR.</div><p class="footer-tagline">En kafeteria för de som uppskattar det välgjorda. Stockholm.</p></div>
+      <div><div class="footer-col-title">Sidor</div><ul class="footer-links"><li><a href="index.html">Hem</a></li><li><a href="menu.html">Meny</a></li><li><a href="gallery.html">Galleri</a></li><li><a href="about.html">Om oss</a></li><li><a href="reservation.html" data-sv="Boka bord" data-en="Book table">Boka bord</a></li>
+      <li><a href="events.html">Evenemang</a></li><li><a href="contact.html">Kontakt</a></li></ul></div>
+      <div><div class="footer-col-title">Öppettider</div><ul class="footer-links"><li><a>Mån–Fre 07–18</a></li><li><a>Lör–Sön 08–17</a></li></ul></div>
+      <div><div class="footer-col-title">Kontakt</div><ul class="footer-links"><li><a>hej@norrsthlm.se</a></li><li><a>@norrsthlm</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span class="footer-copy">© 2025 NORR Kafeteria.</span><div class="footer-social"><span class="social-chip">in</span><span class="social-chip">ig</span><span class="social-chip">fb</span></div></div>
+  </footer>
+  <button class="chat-fab" id="chatFab" onclick="toggleChat()">💬</button>
+  <div class="chatbox" id="chatbox">
+    <div class="chat-head"><div class="chat-head-left"><div class="chat-ava">☕</div><div><div class="chat-name-txt">NORR Support</div><div class="chat-online">● Online nu</div></div></div><button class="chat-x" onclick="toggleChat()">✕</button></div>
+    <div class="chat-langbar"><button class="clb active" data-lang="sv" onclick="setChatLang('sv')">SV</button><button class="clb" data-lang="en" onclick="setChatLang('en')">EN</button></div>
+    <div class="chat-msgs" id="chatMsgs"></div><div class="chat-sugs" id="chatSugs"></div>
+    <div class="chat-inrow"><input type="text" class="chat-inp" id="chatInp" placeholder="Skriv ett meddelande..."/><button class="chat-sendbtn" onclick="sendChat()">Skicka</button></div>
+  </div>
+  <script src="shared.js"></script>
+  <script>
+    function submitContact(){
+      document.getElementById('contactForm').style.display='none';
+      document.getElementById('contactSuccess').style.display='block';
+    }
+  </script>
+</body>
+</html>

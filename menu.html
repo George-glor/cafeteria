@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Meny — NORR Kafeteria Stockholm</title>
+  <meta name="description" content="Utforska NORR:s meny — specialkaffe, hantverksbakverk, frukost och lunch i Stockholm. | Explore NORR's menu — specialty coffee, artisan pastries, breakfast and lunch in Stockholm."/>
+  <meta name="robots" content="index,follow"/>
+  <link rel="canonical" href="https://norrsthlm.se/menu.html"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    /* TABS */
+    .menu-tabs-wrap { position: sticky; top: 60px; z-index: 50; background: rgba(8,18,31,.95); backdrop-filter: blur(18px); border-bottom: 1px solid var(--glass-b); padding: 0 clamp(1.5rem,5vw,4rem); }
+    .menu-tabs { display: flex; gap: 0; overflow-x: auto; scrollbar-width: none; }
+    .menu-tabs::-webkit-scrollbar { display: none; }
+    .mtab {
+      flex-shrink: 0; padding: 1.1rem 2rem; background: none; border: none; border-bottom: 2px solid transparent;
+      color: var(--cream-dim); font-size: .72rem; font-weight: 500; letter-spacing: .18em;
+      text-transform: uppercase; cursor: pointer; transition: all .25s; white-space: nowrap;
+    }
+    .mtab:hover { color: var(--cream); }
+    .mtab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* CATEGORY */
+    .menu-cat { display: none; }
+    .menu-cat.active { display: block; }
+    .cat-header {
+      display: flex; align-items: center; gap: 2rem;
+      padding: clamp(3rem,5vw,4rem) clamp(1.5rem,5vw,4rem) 2rem;
+      border-bottom: 1px solid var(--glass-b);
+    }
+    .cat-header-img { width: 120px; height: 90px; object-fit: cover; flex-shrink: 0; opacity: .7; }
+    .cat-header-text h2 { font-family: var(--font-serif); font-size: clamp(1.8rem,4vw,3rem); font-weight: 300; }
+    .cat-header-text h2 em { font-style: italic; color: var(--gold); }
+    .cat-header-text p { font-size: .82rem; color: var(--cream-dim); margin-top: .5rem; }
+
+    /* MENU ITEMS GRID */
+    .menu-items {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr));
+      gap: 1px; background: var(--glass-b);
+      margin: 0 clamp(1.5rem,5vw,4rem) clamp(3rem,5vw,5rem);
+      border: 1px solid var(--glass-b);
+    }
+    .mi {
+      background: var(--navy); overflow: hidden; transition: background .3s;
+    }
+    .mi:hover { background: var(--navy-mid); }
+    .mi-img { height: 200px; overflow: hidden; }
+    .mi-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .mi:hover .mi-img img { transform: scale(1.06); }
+    .mi-body { padding: 1.4rem 1.6rem 1.6rem; }
+    .mi-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: .5rem; }
+    .mi-name { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 400; color: var(--cream); }
+    .mi-price { font-size: .82rem; color: var(--gold); font-weight: 500; white-space: nowrap; margin-left: .8rem; }
+    .mi-desc { font-size: .78rem; color: var(--cream-dim); line-height: 1.72; }
+    .mi-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .9rem; }
+    .mi-tag { font-size: .58rem; letter-spacing: .12em; text-transform: uppercase; padding: .2rem .55rem; border: 1px solid var(--glass-b); color: var(--cream-dim); }
+    .mi-tag.vegan { border-color: rgba(74,222,128,.3); color: #4ade80; }
+    .mi-tag.popular { border-color: var(--gold-dim); color: var(--gold); }
+
+    /* NO-IMAGE MENU ITEMS (drinks) */
+    .mi.no-img .mi-img { display: none; }
+    .mi.no-img .mi-body { padding: 2rem 1.8rem; }
+
+    /* DRINKS COMPACT GRID */
+    .drinks-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr));
+      gap: 1px; background: var(--glass-b);
+      margin: 0 clamp(1.5rem,5vw,4rem) clamp(3rem,5vw,5rem);
+      border: 1px solid var(--glass-b);
+    }
+    .drink-item {
+      background: var(--navy); padding: 1.8rem; transition: background .3s; display: flex; gap: 1.2rem; align-items: flex-start;
+    }
+    .drink-item:hover { background: var(--navy-mid); }
+    .drink-img { width: 72px; height: 72px; object-fit: cover; flex-shrink: 0; }
+    .drink-info .di-name { font-family: var(--font-serif); font-size: 1.1rem; color: var(--cream); margin-bottom: .3rem; }
+    .drink-info .di-desc { font-size: .75rem; color: var(--cream-dim); line-height: 1.65; margin-bottom: .5rem; }
+    .drink-info .di-price { font-size: .78rem; color: var(--gold); font-weight: 500; }
+
+    /* ALLERGY NOTE */
+    .allergy-note {
+      margin: 0 clamp(1.5rem,5vw,4rem) 4rem; padding: 1.5rem 2rem;
+      border: 1px solid var(--glass-b); background: var(--glass);
+      font-size: .78rem; color: var(--cream-dim); line-height: 1.75;
+    }
+    .allergy-note strong { color: var(--gold); }
+  </style>
+</head>
+<body>
+  <div class="site-bg"></div>
+  <div class="particles"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <a class="nav-logo" href="index.html">NORR<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-sv="Hem" data-en="Home">Hem</a></li>
+      <li><a href="menu.html" class="active" data-sv="Meny" data-en="Menu">Meny</a></li>
+      <li><a href="gallery.html" data-sv="Galleri" data-en="Gallery">Galleri</a></li>
+      <li><a href="about.html" data-sv="Om oss" data-en="About">Om oss</a></li>
+      <li><a href="reservation.html" data-sv="Boka bord" data-en="Book table">Boka bord</a></li>
+      <li><a href="events.html" data-sv="Evenemang" data-en="Events">Evenemang</a></li>
+      <li><a href="contact.html" data-sv="Kontakt" data-en="Contact">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-toggle">
+        <button class="lang-btn" data-lang="sv">SV</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html" data-sv="Hem" data-en="Home">Hem</a>
+    <a href="menu.html" data-sv="Meny" data-en="Menu">Meny</a>
+    <a href="gallery.html" data-sv="Galleri" data-en="Gallery">Galleri</a>
+    <a href="about.html" data-sv="Om oss" data-en="About">Om oss</a>
+    <a href="events.html" data-sv="Evenemang" data-en="Events">Evenemang</a>
+    <a href="contact.html" data-sv="Kontakt" data-en="Contact">Kontakt</a>
+  </nav>
+
+  <!-- PAGE HERO -->
+  <div class="page-hero">
+    <div class="page-hero-bg">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1600&q=80" alt="Kafé meny bakgrund"/>
+    </div>
+    <div>
+      <span class="gold-rule"></span>
+      <p class="section-label" data-sv="Vad vi erbjuder" data-en="What we offer">Vad vi erbjuder</p>
+      <h1 data-sv="Vår <em>Meny</em>" data-en="Our <em>Menu</em>">Vår <em>Meny</em></h1>
+    </div>
+  </div>
+
+  <!-- STICKY TABS -->
+  <div class="menu-tabs-wrap">
+    <div class="menu-tabs">
+      <button class="mtab active" onclick="showCat('drinks',this)" data-sv="☕ Drycker" data-en="☕ Drinks">☕ Drycker</button>
+      <button class="mtab" onclick="showCat('bakery',this)" data-sv="🥐 Bageri" data-en="🥐 Bakery">🥐 Bageri</button>
+      <button class="mtab" onclick="showCat('frukost',this)" data-sv="🍳 Frukost" data-en="🍳 Breakfast">🍳 Frukost</button>
+      <button class="mtab" onclick="showCat('lunch',this)" data-sv="🥗 Lunch" data-en="🥗 Lunch">🥗 Lunch</button>
+    </div>
+  </div>
+
+  <!-- ── DRINKS ── -->
+  <div class="menu-cat active" id="cat-drinks">
+    <div class="cat-header">
+      <img class="cat-header-img" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=300&q=80" alt="Kaffe"/>
+      <div class="cat-header-text">
+        <h2 data-sv="<em>Drycker</em>" data-en="<em>Drinks</em>"><em>Drycker</em></h2>
+        <p data-sv="Specialrostat kaffe, te och kalla drycker — bryggda med precision och passion." data-en="Specialty roasted coffee, tea and cold drinks — brewed with precision and passion.">Specialrostat kaffe, te och kalla drycker — bryggda med precision och passion.</p>
+      </div>
+    </div>
+    <div class="drinks-grid reveal">
+      <div class="drink-item">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=200&q=80" alt="Espresso"/>
+        <div class="drink-info">
+          <div class="di-name">Espresso</div>
+          <div class="di-desc" data-sv="Vår signaturblandning — mörk, komplex, med lång eftersmak." data-en="Our signature blend — dark, complex, with a long finish.">Vår signaturblandning — mörk, komplex, med lång eftersmak.</div>
+          <div class="di-price">38 kr / 44 kr</div>
+        </div>
+      </div>
+      <div class="drink-item">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=200&q=80" alt="Flat White"/>
+        <div class="drink-info">
+          <div class="di-name">Flat White</div>
+          <div class="di-desc" data-sv="Dubbelt espresso med silkesmjölk, mjuk och välbalanserad." data-en="Double espresso with silky milk, soft and well-balanced.">Dubbelt espresso med silkesmjölk, mjuk och välbalanserad.</div>
+          <div class="di-price">52 kr</div>
+        </div>
+      </div>
+      <div class="drink-item">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=200&q=80" alt="Cappuccino"/>
+        <div class="drink-info">
+          <div class="di-name">Cappuccino</div>
+          <div class="di-desc" data-sv="Espresso, varm mjölk och ett tjockt, mjukt skum." data-en="Espresso, warm milk and a thick, soft foam.">Espresso, varm mjölk och ett tjockt, mjukt skum.</div>
+          <div class="di-price">52 kr</div>
+        </div>
+      </div>
+      <div class="drink-item">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1553361371-9b22f78e8b1d?w=200&q=80" alt="Oat Latte"/>
+        <div class="drink-info">
+          <div class="di-name">Oat Latte</div>
+          <div class="di-desc" data-sv="Espresso med havremjölk. Veganskt och krämigt." data-en="Espresso with oat milk. Vegan and creamy.">Espresso med havremjölk. Veganskt och krämigt.</div>
+          <div class="di-price">58 kr</div>
+        </div>
+      </div>
+      <div class="drink-item">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?w=200&q=80" alt="Filterkaffet"/>
+        <div class="drink-info">
+          <div class="di-name" data-sv="Filterkaffet" data-en="Filter Coffee">Filterkaffet</div>
+          <div class="di-desc" data-sv="Dagens droppbrygd — ljusrostat, fruktigt och friskt." data-en="Today's pour-over — light roast, fruity and fresh.">Dagens droppbrygd — ljusrostat, fruktigt och friskt.</div>
+          <div class="di-price">44 kr</div>
+        </div>
+      </div>
+      <div class="drink-item">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1536304993881-ff86e0c9b96b?w=200&q=80" alt="Matchalatte"/>
+        <div class="drink-info">
+          <div class="di-name">Matchalatte</div>
+          <div class="di-desc" data-sv="Ceremoniell matcha från Japan med varm havremjölk." data-en="Ceremonial matcha from Japan with warm oat milk.">Ceremoniell matcha från Japan med varm havremjölk.</div>
+          <div class="di-price">62 kr</div>
+        </div>
+      </div>
+      <div class="drink-item">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=200&q=80" alt="Chai Latte"/>
+        <div class="drink-info">
+          <div class="di-name">Chai Latte</div>
+          <div class="di-desc" data-sv="Hemgjord kryddblandning — ingefära, kardemumma och kanel." data-en="House-made spice blend — ginger, cardamom and cinnamon.">Hemgjord kryddblandning — ingefära, kardemumma och kanel.</div>
+          <div class="di-price">56 kr</div>
+        </div>
+      </div>
+      <div class="drink-item">
+        <img class="drink-img" src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=200&q=80" alt="Varm Choklad"/>
+        <div class="drink-info">
+          <div class="di-name" data-sv="Varm Choklad" data-en="Hot Chocolate">Varm Choklad</div>
+          <div class="di-desc" data-sv="Belgisk mörk choklad — riktigt lyxig och krämig." data-en="Belgian dark chocolate — truly luxurious and creamy.">Belgisk mörk choklad — riktigt lyxig och krämig.</div>
+          <div class="di-price">54 kr</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── BAGERI ── -->
+  <div class="menu-cat" id="cat-bakery">
+    <div class="cat-header">
+      <img class="cat-header-img" src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=300&q=80" alt="Bageri"/>
+      <div class="cat-header-text">
+        <h2 data-sv="<em>Bageri</em>" data-en="<em>Bakery</em>"><em>Bageri</em></h2>
+        <p data-sv="Bakat på plats varje morgon med ekologiska råvaror och kärlek." data-en="Baked on site every morning with organic ingredients and love.">Bakat på plats varje morgon med ekologiska råvaror och kärlek.</p>
+      </div>
+    </div>
+    <div class="menu-items reveal">
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=600&q=80" alt="Kardemummabulle"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name">Kardemummabulle</div><div class="mi-price">42 kr</div></div>
+          <div class="mi-desc" data-sv="Bakad varje morgon med äkta kardemumma från Kerala, Indien. Mjuk och aromatisk." data-en="Baked every morning with real cardamom from Kerala, India. Soft and aromatic.">Bakad varje morgon med äkta kardemumma från Kerala, Indien. Mjuk och aromatisk.</div>
+          <div class="mi-tags"><span class="mi-tag popular" data-sv="Populär" data-en="Popular">Populär</span></div>
+        </div>
+      </div>
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&q=80" alt="Croissant"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name">Croissant au Beurre</div><div class="mi-price">48 kr</div></div>
+          <div class="mi-desc" data-sv="Smörig och flagnande. Degen vilar i 48 timmar för perfekt laminering." data-en="Buttery and flaky. The dough rests for 48 hours for perfect lamination.">Smörig och flagnande. Degen vilar i 48 timmar för perfekt laminering.</div>
+          <div class="mi-tags"><span class="mi-tag" data-sv="Vegetarisk" data-en="Vegetarian">Vegetarisk</span></div>
+        </div>
+      </div>
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1481178733048-083740fb2f03?w=600&q=80" alt="Surdegsbröd"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name" data-sv="Surdegsbröd" data-en="Sourdough Bread">Surdegsbröd</div><div class="mi-price">38 kr/skiva</div></div>
+          <div class="mi-desc" data-sv="Vår huskultur, bakad sedan dag ett. Brynt smör och havssalt ingår." data-en="Our house culture, baked since day one. Browned butter and sea salt included.">Vår huskultur, bakad sedan dag ett. Brynt smör och havssalt ingår.</div>
+          <div class="mi-tags"><span class="mi-tag vegan">Vegan</span></div>
+        </div>
+      </div>
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1606101273967-78d54dd2cf50?w=600&q=80" alt="Pain au Chocolat"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name">Pain au Chocolat</div><div class="mi-price">48 kr</div></div>
+          <div class="mi-desc" data-sv="Mörk choklad 72% från Madagaskar inbakad i handgjord smördeg." data-en="72% dark chocolate from Madagascar baked into handmade puff pastry.">Mörk choklad 72% från Madagaskar inbakad i handgjord smördeg.</div>
+        </div>
+      </div>
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Citronmazarin"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name">Citronmazarin</div><div class="mi-price">52 kr</div></div>
+          <div class="mi-desc" data-sv="Klassisk svensk mazarin med citroncurd och glasyr. Husrecept sedan 2024." data-en="Classic Swedish mazarin with lemon curd and glaze. House recipe since 2024.">Klassisk svensk mazarin med citroncurd och glasyr. Husrecept sedan 2024.</div>
+          <div class="mi-tags"><span class="mi-tag" data-sv="Husrecept" data-en="House Recipe">Husrecept</span></div>
+        </div>
+      </div>
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1464219222984-216ebffaaf85?w=600&q=80" alt="Scone"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name">Scone</div><div class="mi-price">44 kr</div></div>
+          <div class="mi-desc" data-sv="Serveras med clotted cream och hallonjam. En brittisk klassiker på nordiskt vis." data-en="Served with clotted cream and raspberry jam. A British classic the Nordic way.">Serveras med clotted cream och hallonjam. En brittisk klassiker på nordiskt vis.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FRUKOST ── -->
+  <div class="menu-cat" id="cat-frukost">
+    <div class="cat-header">
+      <img class="cat-header-img" src="https://images.unsplash.com/photo-1525351326368-efbb5cb6814d?w=300&q=80" alt="Frukost"/>
+      <div class="cat-header-text">
+        <h2 data-sv="<em>Frukost</em>" data-en="<em>Breakfast</em>"><em>Frukost</em></h2>
+        <p data-sv="Serveras 07:00–11:00. Börja dagen rätt med lokala råvaror och omsorg." data-en="Served 07:00–11:00. Start the day right with local ingredients and care.">Serveras 07:00–11:00. Börja dagen rätt med lokala råvaror och omsorg.</p>
+      </div>
+    </div>
+    <div class="menu-items reveal">
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1525351326368-efbb5cb6814d?w=600&q=80" alt="Avokadosmörgås"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name" data-sv="Avokadosmörgås" data-en="Avocado Toast">Avokadosmörgås</div><div class="mi-price">89 kr</div></div>
+          <div class="mi-desc" data-sv="Surdegsbröd, krossad avokado, syrade rödlökar, örtolja och flingsalt." data-en="Sourdough, crushed avocado, pickled red onion, herb oil and flaky salt.">Surdegsbröd, krossad avokado, syrade rödlökar, örtolja och flingsalt.</div>
+          <div class="mi-tags"><span class="mi-tag vegan">Vegan</span></div>
+        </div>
+      </div>
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=600&q=80" alt="Granola"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name" data-sv="Granola & Yoghurt" data-en="Granola & Yoghurt">Granola & Yoghurt</div><div class="mi-price">75 kr</div></div>
+          <div class="mi-desc" data-sv="Hemgjord granola, ekologisk yoghurt, säsongens bär och flytande honung." data-en="House-made granola, organic yoghurt, seasonal berries and honey.">Hemgjord granola, ekologisk yoghurt, säsongens bär och flytande honung.</div>
+          <div class="mi-tags"><span class="mi-tag" data-sv="Vegetarisk" data-en="Vegetarian">Vegetarisk</span><span class="mi-tag popular" data-sv="Populär" data-en="Popular">Populär</span></div>
+        </div>
+      </div>
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=600&q=80" alt="Ägg & Tryffel"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name" data-sv="Ägg & Tryffel" data-en="Egg & Truffle">Ägg & Tryffel</div><div class="mi-price">105 kr</div></div>
+          <div class="mi-desc" data-sv="Pocherade ägg, tryffelmajonnäs och rucolasallad på briochebröd." data-en="Poached eggs, truffle mayo and rocket salad on brioche bread.">Pocherade ägg, tryffelmajonnäs och rucolasallad på briochebröd.</div>
+          <div class="mi-tags"><span class="mi-tag" data-sv="Signatur" data-en="Signature">Signatur</span></div>
+        </div>
+      </div>
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1559181567-c3190ca9d222?w=600&q=80" alt="Lax & Cream Cheese"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name">Lax & Cream Cheese</div><div class="mi-price">98 kr</div></div>
+          <div class="mi-desc" data-sv="Gravlax, creme fraiche, dill och kapris på mörkt rågbröd." data-en="Gravlax, crème fraîche, dill and capers on dark rye bread.">Gravlax, creme fraiche, dill och kapris på mörkt rågbröd.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── LUNCH ── -->
+  <div class="menu-cat" id="cat-lunch">
+    <div class="cat-header">
+      <img class="cat-header-img" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=300&q=80" alt="Lunch"/>
+      <div class="cat-header-text">
+        <h2 data-sv="<em>Lunch</em>" data-en="<em>Lunch</em>"><em>Lunch</em></h2>
+        <p data-sv="Serveras mån–fre 11:00–14:00. Kaffe ingår i alla lunchrätter." data-en="Served Mon–Fri 11:00–14:00. Coffee included with all lunch dishes.">Serveras mån–fre 11:00–14:00. Kaffe ingår i alla lunchrätter.</p>
+      </div>
+    </div>
+    <div class="menu-items reveal">
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=600&q=80" alt="Dagens soppa"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name" data-sv="Dagens Soppa" data-en="Soup of the Day">Dagens Soppa</div><div class="mi-price">115 kr</div></div>
+          <div class="mi-desc" data-sv="Serveras med surdegsbröd, smör och vatten. Fråga personalen om dagens soppa." data-en="Served with sourdough bread, butter and water. Ask staff about today's soup.">Serveras med surdegsbröd, smör och vatten. Fråga personalen om dagens soppa.</div>
+          <div class="mi-tags"><span class="mi-tag" data-sv="Inkl. bröd & kaffe" data-en="Incl. bread & coffee">Inkl. bröd & kaffe</span></div>
+        </div>
+      </div>
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=600&q=80" alt="Vegansk bowel"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name" data-sv="Vegansk Bowl" data-en="Vegan Bowl">Vegansk Bowl</div><div class="mi-price">145 kr</div></div>
+          <div class="mi-desc" data-sv="Quinoa, rostade grönsaker, hummus, granatäpple och tahinidressing." data-en="Quinoa, roasted vegetables, hummus, pomegranate and tahini dressing.">Quinoa, rostade grönsaker, hummus, granatäpple och tahinidressing.</div>
+          <div class="mi-tags"><span class="mi-tag vegan">Vegan</span><span class="mi-tag">GF</span></div>
+        </div>
+      </div>
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=600&q=80" alt="Caesar Sallad"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name">Caesar Sallad</div><div class="mi-price">135 kr</div></div>
+          <div class="mi-desc" data-sv="Romainsallad, parmesanspån, krutonger och hemgjord caesardressing. + kyckling 25 kr." data-en="Romaine lettuce, parmesan shavings, croutons and house Caesar dressing. + chicken 25 SEK.">Romainsallad, parmesanspån, krutonger och hemgjord caesardressing. + kyckling 25 kr.</div>
+        </div>
+      </div>
+      <div class="mi">
+        <div class="mi-img"><img src="https://images.unsplash.com/photo-1571091655789-405eb7a3a3a8?w=600&q=80" alt="Quiche Lorraine"/></div>
+        <div class="mi-body">
+          <div class="mi-head"><div class="mi-name">Quiche Lorraine</div><div class="mi-price">125 kr</div></div>
+          <div class="mi-desc" data-sv="Smördegsbotten, creme fraiche, rökt bacon och gruyère. Serveras med grön sallad." data-en="Puff pastry, crème fraîche, smoked bacon and gruyère. Served with green salad.">Smördegsbotten, creme fraiche, rökt bacon och gruyère. Serveras med grön sallad.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALLERGY NOTE -->
+  <div class="allergy-note">
+    <strong data-sv="Allergier & intoleranser:" data-en="Allergies & intolerances:">Allergier & intoleranser:</strong>
+    <span data-sv=" Informera personalen om eventuella allergier. Vi kan anpassa de flesta rätter. Alla produkter hanteras i en miljö med gluten, nötter, mejeriprodukter och ägg." data-en=" Please inform staff of any allergies. We can adapt most dishes. All products are handled in an environment containing gluten, nuts, dairy and eggs."> Informera personalen om eventuella allergier. Vi kan anpassa de flesta rätter. Alla produkter hanteras i en miljö med gluten, nötter, mejeriprodukter och ägg.</span>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">NORR.</div>
+        <p class="footer-tagline" data-sv="En kafeteria för de som uppskattar det välgjorda. Stockholm." data-en="A cafeteria for those who appreciate the well-made. Stockholm.">En kafeteria för de som uppskattar det välgjorda. Stockholm.</p>
+      </div>
+      <div>
+        <div class="footer-col-title" data-sv="Sidor" data-en="Pages">Sidor</div>
+        <ul class="footer-links">
+          <li><a href="index.html" data-sv="Hem" data-en="Home">Hem</a></li>
+          <li><a href="menu.html" data-sv="Meny" data-en="Menu">Meny</a></li>
+          <li><a href="gallery.html" data-sv="Galleri" data-en="Gallery">Galleri</a></li>
+          <li><a href="about.html" data-sv="Om oss" data-en="About">Om oss</a></li>
+          <li><a href="reservation.html" data-sv="Boka bord" data-en="Book table">Boka bord</a></li>
+      <li><a href="events.html" data-sv="Evenemang" data-en="Events">Evenemang</a></li>
+          <li><a href="contact.html" data-sv="Kontakt" data-en="Contact">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title" data-sv="Öppettider" data-en="Hours">Öppettider</div>
+        <ul class="footer-links">
+          <li><a data-sv="Mån–Fre 07–18" data-en="Mon–Fri 07–18">Mån–Fre 07–18</a></li>
+          <li><a data-sv="Lör–Sön 08–17" data-en="Sat–Sun 08–17">Lör–Sön 08–17</a></li>
+          <li><a data-sv="Lunch 11–14" data-en="Lunch 11–14">Lunch 11–14</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Kontakt</div>
+        <ul class="footer-links">
+          <li><a>hej@norrsthlm.se</a></li>
+          <li><a>@norrsthlm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy" data-sv="© 2025 NORR Kafeteria. Alla rättigheter förbehållna." data-en="© 2025 NORR Cafeteria. All rights reserved.">© 2025 NORR Kafeteria. Alla rättigheter förbehållna.</span>
+      <div class="footer-social">
+        <span class="social-chip">in</span><span class="social-chip">ig</span><span class="social-chip">fb</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CHAT -->
+  <button class="chat-fab" id="chatFab" onclick="toggleChat()">💬</button>
+  <div class="chatbox" id="chatbox">
+    <div class="chat-head">
+      <div class="chat-head-left">
+        <div class="chat-ava">☕</div>
+        <div><div class="chat-name-txt">NORR Support</div><div class="chat-online" data-sv="● Online nu" data-en="● Online now">● Online nu</div></div>
+      </div>
+      <button class="chat-x" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-langbar">
+      <button class="clb active" data-lang="sv" onclick="setChatLang('sv')">SV</button>
+      <button class="clb" data-lang="en" onclick="setChatLang('en')">EN</button>
+    </div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="chat-sugs" id="chatSugs"></div>
+    <div class="chat-inrow">
+      <input type="text" class="chat-inp" id="chatInp" placeholder="Skriv ett meddelande..."/>
+      <button class="chat-sendbtn" onclick="sendChat()" data-sv="Skicka" data-en="Send">Skicka</button>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    function showCat(id, btn) {
+      document.querySelectorAll('.menu-cat').forEach(c => c.classList.remove('active'));
+      document.querySelectorAll('.mtab').forEach(t => t.classList.remove('active'));
+      const cat = document.getElementById('cat-' + id);
+      if (cat) cat.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+  </script>
+</body>
+</html>

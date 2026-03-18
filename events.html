@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Evenemang — NORR Kafeteria Stockholm</title>
+  <meta name="description" content="NORR evenemang i Stockholm — kaffeprovingarar, bagarworkshops, livejazz och pop-up kvällar."/>
+  <meta name="robots" content="index,follow"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;margin:0 clamp(1.5rem,5vw,4rem) clamp(4rem,6vw,6rem);}
+    .event-card{background:var(--glass);border:1px solid var(--glass-b);overflow:hidden;transition:all .3s;}
+    .event-card:hover{border-color:rgba(201,168,76,.35);transform:translateY(-4px);}
+    .event-img{height:220px;overflow:hidden;position:relative;}
+    .event-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s;}
+    .event-card:hover .event-img img{transform:scale(1.06);}
+    .event-date-badge{position:absolute;top:1rem;left:1rem;background:var(--gold);color:var(--navy);padding:.5rem .8rem;text-align:center;}
+    .event-date-badge .day{font-family:var(--font-serif);font-size:1.6rem;font-weight:600;line-height:1;}
+    .event-date-badge .month{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500;}
+    .event-body{padding:1.6rem;}
+    .event-cat{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem;}
+    .event-title{font-family:var(--font-serif);font-size:1.25rem;color:var(--cream);margin-bottom:.6rem;}
+    .event-desc{font-size:.78rem;color:var(--cream-dim);line-height:1.75;margin-bottom:1.2rem;}
+    .event-meta{display:flex;gap:1.5rem;font-size:.68rem;color:var(--cream-dim);}
+    .event-cta{margin-top:1.2rem;}
+    .newsletter-band{background:var(--glass);border-top:1px solid var(--glass-b);border-bottom:1px solid var(--glass-b);padding:clamp(3rem,6vw,5rem) clamp(1.5rem,5vw,4rem);text-align:center;position:relative;z-index:1;}
+    .nl-form{display:flex;gap:0;max-width:440px;margin:2rem auto 0;flex-wrap:wrap;justify-content:center;}
+    .nl-input{flex:1;min-width:200px;background:var(--glass);border:1px solid var(--glass-b);color:var(--cream);padding:.85rem 1.1rem;font-family:var(--font-sans);font-size:.83rem;outline:none;transition:border-color .2s;}
+    .nl-input:focus{border-color:var(--gold);}
+  </style>
+</head>
+<body>
+  <div class="site-bg"></div>
+  <div class="particles"></div>
+
+  <nav id="navbar">
+    <a class="nav-logo" href="index.html">NORR<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-sv="Hem" data-en="Home">Hem</a></li>
+      <li><a href="menu.html" data-sv="Meny" data-en="Menu">Meny</a></li>
+      <li><a href="gallery.html" data-sv="Galleri" data-en="Gallery">Galleri</a></li>
+      <li><a href="about.html" data-sv="Om oss" data-en="About">Om oss</a></li>
+      <li><a href="reservation.html" data-sv="Boka bord" data-en="Book table">Boka bord</a></li>
+      <li><a href="events.html" class="active" data-sv="Evenemang" data-en="Events">Evenemang</a></li>
+      <li><a href="contact.html" data-sv="Kontakt" data-en="Contact">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-toggle"><button class="lang-btn" data-lang="sv">SV</button><button class="lang-btn" data-lang="en">EN</button></div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html">Hem</a><a href="menu.html">Meny</a><a href="gallery.html">Galleri</a>
+    <a href="about.html">Om oss</a><a href="reservation.html">Boka bord</a>
+    <a href="events.html">Evenemang</a><a href="contact.html">Kontakt</a>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=1600&q=80" alt="Evenemang"/></div>
+    <div>
+      <span class="gold-rule"></span>
+      <p class="section-label" data-sv="Vad händer hos oss" data-en="What's happening at NORR">Vad händer hos oss</p>
+      <h1 data-sv="<em>Evenemang</em>" data-en="<em>Events</em>"><em>Evenemang</em></h1>
+    </div>
+  </div>
+
+  <section class="section" style="padding-bottom:2rem;">
+    <span class="gold-rule reveal"></span>
+    <p class="section-label reveal" data-sv="Kommande evenemang" data-en="Upcoming events">Kommande evenemang</p>
+    <h2 class="section-title reveal" data-sv="Upplev NORR <em>live</em>" data-en="Experience NORR <em>live</em>">Upplev NORR <em>live</em></h2>
+  </section>
+
+  <div class="events-grid">
+    <div class="event-card reveal">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=700&q=80" alt="Kaffeproving"/>
+        <div class="event-date-badge"><div class="day">14</div><div class="month">Apr</div></div>
+      </div>
+      <div class="event-body">
+        <div class="event-cat" data-sv="Kaffe" data-en="Coffee">Kaffe</div>
+        <div class="event-title" data-sv="Kaffeproving — Etiopien & Colombia" data-en="Coffee Tasting — Ethiopia & Colombia">Kaffeproving — Etiopien & Colombia</div>
+        <div class="event-desc" data-sv="En guidad resa genom två av världens mest spännande kafferegioner. Vi provar, diskuterar och lär oss om ursprung, process och smak." data-en="A guided journey through two of the world's most exciting coffee regions. We taste, discuss and learn about origin, process and flavour.">En guidad resa genom två av världens mest spännande kafferegioner. Vi provar, diskuterar och lär oss om ursprung, process och smak.</div>
+        <div class="event-meta">
+          <span>🕖 18:00–20:00</span>
+          <span data-sv="💺 12 platser" data-en="💺 12 seats">💺 12 platser</span>
+          <span data-sv="💰 395 kr" data-en="💰 395 SEK">💰 395 kr</span>
+        </div>
+        <div class="event-cta"><a class="btn-gold" href="contact.html"><span data-sv="Boka plats" data-en="Book seat">Boka plats</span></a></div>
+      </div>
+    </div>
+
+    <div class="event-card reveal">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&q=80" alt="Croissantworkshop"/>
+        <div class="event-date-badge"><div class="day">22</div><div class="month">Apr</div></div>
+      </div>
+      <div class="event-body">
+        <div class="event-cat" data-sv="Bageri" data-en="Bakery">Bageri</div>
+        <div class="event-title" data-sv="Croissantworkshop med Marcus" data-en="Croissant Workshop with Marcus">Croissantworkshop med Marcus</div>
+        <div class="event-desc" data-sv="Lär dig hemligheterna bakom den perfekta, flagnande croissanten. Degen, vikningsteknikerna och ugnstemperaturen. Ta hem dina egna bakverk." data-en="Learn the secrets behind the perfect, flaky croissant. The dough, folding techniques and oven temperature. Take home your own pastries.">Lär dig hemligheterna bakom den perfekta, flagnande croissanten. Ta hem dina egna bakverk.</div>
+        <div class="event-meta">
+          <span>🕤 09:00–13:00</span>
+          <span data-sv="💺 8 platser" data-en="💺 8 seats">💺 8 platser</span>
+          <span data-sv="💰 695 kr" data-en="💰 695 SEK">💰 695 kr</span>
+        </div>
+        <div class="event-cta"><a class="btn-gold" href="contact.html"><span data-sv="Boka plats" data-en="Book seat">Boka plats</span></a></div>
+      </div>
+    </div>
+
+    <div class="event-card reveal">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&q=80" alt="Jazz kväll"/>
+        <div class="event-date-badge"><div class="day">08</div><div class="month">Maj</div></div>
+      </div>
+      <div class="event-body">
+        <div class="event-cat" data-sv="Musik" data-en="Music">Musik</div>
+        <div class="event-title" data-sv="NORR Jazz Night" data-en="NORR Jazz Night">NORR Jazz Night</div>
+        <div class="event-desc" data-sv="Liveframträdande av lokala jazzmusikers. Speciell kvällsmeny med vinparade snacks och exklusiva drycker. En kväll för alla sinnen." data-en="Live performance by local jazz musicians. Special evening menu with wine-paired snacks and exclusive drinks. An evening for all the senses.">Liveframträdande av lokala jazzmusikers. Speciell kvällsmeny med vinparade snacks och exklusiva drycker.</div>
+        <div class="event-meta">
+          <span>🕖 19:00–23:00</span>
+          <span data-sv="💺 30 platser" data-en="💺 30 seats">💺 30 platser</span>
+          <span data-sv="💰 250 kr" data-en="💰 250 SEK">💰 250 kr</span>
+        </div>
+        <div class="event-cta"><a class="btn-gold" href="contact.html"><span data-sv="Boka plats" data-en="Book seat">Boka plats</span></a></div>
+      </div>
+    </div>
+
+    <div class="event-card reveal">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1481178733048-083740fb2f03?w=700&q=80" alt="Surdegsintro"/>
+        <div class="event-date-badge"><div class="day">15</div><div class="month">Maj</div></div>
+      </div>
+      <div class="event-body">
+        <div class="event-cat" data-sv="Bageri" data-en="Bakery">Bageri</div>
+        <div class="event-title" data-sv="Surdegsintro med Sara" data-en="Sourdough Intro with Sara">Surdegsintro med Sara</div>
+        <div class="event-desc" data-sv="Allt du behöver veta för att baka ditt första surdegsbröd hemma. Sara visar teknik, timing och hur du startar din egen surdeg." data-en="Everything you need to know to bake your first sourdough at home. Sara shows technique, timing and how to start your own starter.">Allt du behöver veta för att baka ditt första surdegsbröd hemma. Sara visar teknik, timing och hur du startar din egen surdeg.</div>
+        <div class="event-meta">
+          <span>🕤 10:00–13:00</span>
+          <span data-sv="💺 10 platser" data-en="💺 10 seats">💺 10 platser</span>
+          <span data-sv="💰 495 kr" data-en="💰 495 SEK">💰 495 kr</span>
+        </div>
+        <div class="event-cta"><a class="btn-gold" href="contact.html"><span data-sv="Boka plats" data-en="Book seat">Boka plats</span></a></div>
+      </div>
+    </div>
+
+    <div class="event-card reveal">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1536304993881-ff86e0c9b96b?w=700&q=80" alt="Matchaceremoni"/>
+        <div class="event-date-badge"><div class="day">29</div><div class="month">Maj</div></div>
+      </div>
+      <div class="event-body">
+        <div class="event-cat" data-sv="Te & Ceremonier" data-en="Tea & Ceremonies">Te & Ceremonier</div>
+        <div class="event-title" data-sv="Japansk Matchaceremoni" data-en="Japanese Matcha Ceremony">Japansk Matchaceremoni</div>
+        <div class="event-desc" data-sv="En lugn, meditativ upplevelse. Lär dig den traditionella japanska formen av matchaförberedelse — precision, närvaro och skönhet i varje rörelse." data-en="A calm, meditative experience. Learn the traditional Japanese form of matcha preparation — precision, presence and beauty in every movement.">En lugn, meditativ upplevelse. Lär dig den traditionella japanska formen av matchaförberedelse.</div>
+        <div class="event-meta">
+          <span>🕙 10:00–12:00</span>
+          <span data-sv="💺 6 platser" data-en="💺 6 seats">💺 6 platser</span>
+          <span data-sv="💰 450 kr" data-en="💰 450 SEK">💰 450 kr</span>
+        </div>
+        <div class="event-cta"><a class="btn-gold" href="contact.html"><span data-sv="Boka plats" data-en="Book seat">Boka plats</span></a></div>
+      </div>
+    </div>
+
+    <div class="event-card reveal">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=80" alt="Privat event"/>
+        <div class="event-date-badge" style="background:var(--navy-light);color:var(--gold);border:1px solid var(--gold-dim);"><div class="day">?</div><div class="month" data-sv="Ditt datum" data-en="Your date">Ditt datum</div></div>
+      </div>
+      <div class="event-body">
+        <div class="event-cat" data-sv="Privat" data-en="Private">Privat</div>
+        <div class="event-title" data-sv="Boka NORR privat" data-en="Book NORR privately">Boka NORR privat</div>
+        <div class="event-desc" data-sv="Boka hela kafeteriet för ditt event — födelsedag, företagsmiddag, produktlansering eller AW. Vi skapar en skräddarsydd kväll för er grupp." data-en="Book the entire cafeteria for your event — birthday, company dinner, product launch or after work. We create a tailored evening for your group.">Boka hela kafeteriet för ditt event — födelsedag, företagsmiddag, lansering eller AW.</div>
+        <div class="event-meta">
+          <span data-sv="Valfri tid" data-en="Any time">Valfri tid</span>
+          <span data-sv="Upp till 40 pers" data-en="Up to 40 ppl">Upp till 40 pers</span>
+        </div>
+        <div class="event-cta"><a class="btn-outline" href="contact.html" data-sv="Förfrågan" data-en="Enquire">Förfrågan</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="newsletter-band reveal">
+    <p class="section-label" data-sv="Missa inget" data-en="Miss nothing">Missa inget</p>
+    <h2 class="section-title" style="max-width:500px;margin:0 auto 1rem;" data-sv="Prenumerera på vårt <em>nyhetsbrev</em>" data-en="Subscribe to our <em>newsletter</em>">Prenumerera på vårt <em>nyhetsbrev</em></h2>
+    <p class="section-body" style="max-width:440px;margin:0 auto;" data-sv="Få nyheter om evenemang, nyheter i menyn och exklusiva erbjudanden direkt i inkorgen." data-en="Get news about events, menu updates and exclusive offers straight to your inbox.">Få nyheter om evenemang, nyheter i menyn och exklusiva erbjudanden direkt i inkorgen.</p>
+    <div class="nl-form">
+      <input type="email" class="nl-input" placeholder="din@email.se"/>
+      <button class="btn-gold"><span data-sv="Prenumerera" data-en="Subscribe">Prenumerera</span></button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand">NORR.</div><p class="footer-tagline" data-sv="En kafeteria för de som uppskattar det välgjorda. Stockholm." data-en="A cafeteria for those who appreciate the well-made. Stockholm.">En kafeteria för de som uppskattar det välgjorda. Stockholm.</p></div>
+      <div><div class="footer-col-title" data-sv="Sidor" data-en="Pages">Sidor</div><ul class="footer-links"><li><a href="index.html" data-sv="Hem" data-en="Home">Hem</a></li><li><a href="menu.html" data-sv="Meny" data-en="Menu">Meny</a></li><li><a href="gallery.html" data-sv="Galleri" data-en="Gallery">Galleri</a></li><li><a href="about.html" data-sv="Om oss" data-en="About">Om oss</a></li><li><a href="reservation.html" data-sv="Boka bord" data-en="Book table">Boka bord</a></li><li><a href="events.html" data-sv="Evenemang" data-en="Events">Evenemang</a></li><li><a href="contact.html" data-sv="Kontakt" data-en="Contact">Kontakt</a></li></ul></div>
+      <div><div class="footer-col-title" data-sv="Öppettider" data-en="Hours">Öppettider</div><ul class="footer-links"><li><a>Mån–Fre 07–18</a></li><li><a>Lör–Sön 08–17</a></li></ul></div>
+      <div><div class="footer-col-title">Kontakt</div><ul class="footer-links"><li><a>hej@norrsthlm.se</a></li><li><a>@norrsthlm</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span class="footer-copy" data-sv="© 2025 NORR Kafeteria." data-en="© 2025 NORR Cafeteria.">© 2025 NORR Kafeteria.</span><div class="footer-social"><span class="social-chip">in</span><span class="social-chip">ig</span><span class="social-chip">fb</span></div></div>
+  </footer>
+
+  <button class="chat-fab" id="chatFab" onclick="toggleChat()">💬</button>
+  <div class="chatbox" id="chatbox">
+    <div class="chat-head"><div class="chat-head-left"><div class="chat-ava">☕</div><div><div class="chat-name-txt">NORR Support</div><div class="chat-online" data-sv="● Online nu" data-en="● Online now">● Online nu</div></div></div><button class="chat-x" onclick="toggleChat()">✕</button></div>
+    <div class="chat-langbar"><button class="clb active" data-lang="sv" onclick="setChatLang('sv')">SV</button><button class="clb" data-lang="en" onclick="setChatLang('en')">EN</button></div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="chat-sugs" id="chatSugs"></div>
+    <div class="chat-inrow"><input type="text" class="chat-inp" id="chatInp" placeholder="Skriv ett meddelande..."/><button class="chat-sendbtn" onclick="sendChat()">Skicka</button></div>
+  </div>
+
+  <script src="shared.js"></script>
+</body>
+</html>

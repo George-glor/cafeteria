@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Galleri — NORR Kafeteria Stockholm</title>
+  <meta name="description" content="Se bilder från NORR — kafeteria i Stockholm. Vår interiör, kaffe och hantverksmat."/>
+  <meta name="robots" content="index,follow"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+    .gallery-masonry{columns:3;column-gap:5px;margin:0 clamp(1.5rem,5vw,4rem) clamp(4rem,6vw,6rem);}
+    @media(max-width:900px){.gallery-masonry{columns:2;}}
+    @media(max-width:480px){.gallery-masonry{columns:1;}}
+    .gitem{break-inside:avoid;margin-bottom:5px;position:relative;overflow:hidden;cursor:pointer;display:block;}
+    .gitem img{width:100%;display:block;transition:transform .6s ease,opacity .3s;}
+    .gitem:hover img{transform:scale(1.04);opacity:.82;}
+    .gitem-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;background:linear-gradient(to top,rgba(8,18,31,.85) 0%,transparent 50%);opacity:0;transition:opacity .35s;}
+    .gitem:hover .gitem-overlay{opacity:1;}
+    .gitem-label{font-family:var(--font-serif);font-size:1rem;color:var(--cream);}
+    .gitem-sub{font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-top:.2rem;}
+    .gallery-filter{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;padding:3rem clamp(1.5rem,5vw,4rem) 2rem;position:relative;z-index:1;}
+    .gfbtn{font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;padding:.55rem 1.4rem;background:none;border:1px solid var(--glass-b);color:var(--cream-dim);cursor:pointer;transition:all .25s;font-family:var(--font-sans);}
+    .gfbtn:hover,.gfbtn.active{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,.05);}
+    /* LIGHTBOX */
+    .lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(8,18,31,.96);align-items:center;justify-content:center;}
+    .lightbox.open{display:flex;}
+    .lightbox-img{max-width:90vw;max-height:88vh;object-fit:contain;border:1px solid var(--glass-b);}
+    .lightbox-close{position:absolute;top:1.5rem;right:2rem;font-size:2rem;color:var(--cream-dim);cursor:pointer;background:none;border:none;line-height:1;transition:color .2s;}
+    .lightbox-close:hover{color:var(--gold);}
+    .lightbox-caption{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-family:var(--font-serif);font-size:1rem;color:var(--cream);letter-spacing:.05em;}
+  </style>
+</head>
+<body>
+  <div class="site-bg"></div>
+  <div class="particles"></div>
+  <nav id="navbar">
+    <a class="nav-logo" href="index.html">NORR<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html" data-sv="Hem" data-en="Home">Hem</a></li>
+      <li><a href="menu.html" data-sv="Meny" data-en="Menu">Meny</a></li>
+      <li><a href="gallery.html" class="active" data-sv="Galleri" data-en="Gallery">Galleri</a></li>
+      <li><a href="about.html" data-sv="Om oss" data-en="About">Om oss</a></li>
+      <li><a href="reservation.html" data-sv="Boka bord" data-en="Book table">Boka bord</a></li>
+      <li><a href="events.html" data-sv="Evenemang" data-en="Events">Evenemang</a></li>
+      <li><a href="contact.html" data-sv="Kontakt" data-en="Contact">Kontakt</a></li>
+    </ul>
+    <div class="nav-right">
+      <div class="lang-toggle"><button class="lang-btn" data-lang="sv">SV</button><button class="lang-btn" data-lang="en">EN</button></div>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <nav class="mobile-nav" id="mobileNav">
+    <a href="index.html">Hem</a><a href="menu.html">Meny</a><a href="gallery.html">Galleri</a>
+    <a href="about.html">Om oss</a><a href="events.html">Evenemang</a><a href="contact.html">Kontakt</a>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1600&q=80" alt="Galleri"/></div>
+    <div>
+      <span class="gold-rule"></span>
+      <p class="section-label" data-sv="Stämning & Miljö" data-en="Atmosphere & Space">Stämning & Miljö</p>
+      <h1 data-sv="<em>Galleri</em>" data-en="<em>Gallery</em>"><em>Galleri</em></h1>
+    </div>
+  </div>
+
+  <div class="gallery-filter reveal">
+    <button class="gfbtn active" onclick="filterGallery('all',this)" data-sv="Alla" data-en="All">Alla</button>
+    <button class="gfbtn" onclick="filterGallery('kaffe',this)" data-sv="Kaffe" data-en="Coffee">Kaffe</button>
+    <button class="gfbtn" onclick="filterGallery('mat',this)" data-sv="Mat & Bageri" data-en="Food & Bakery">Mat & Bageri</button>
+    <button class="gfbtn" onclick="filterGallery('interior',this)" data-sv="Interiör" data-en="Interior">Interiör</button>
+  </div>
+
+  <div class="gallery-masonry reveal" id="galleryGrid">
+    <a class="gitem" data-cat="kaffe" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=700&q=80" alt="Latte art"/><div class="gitem-overlay"><div class="gitem-label" data-sv="Morgonkaffe" data-en="Morning Coffee">Morgonkaffe</div><div class="gitem-sub" data-sv="Specialkaffe" data-en="Specialty Coffee">Specialkaffe</div></div></a>
+    <a class="gitem" data-cat="mat" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=700&q=80" alt="Kardemummabulle"/><div class="gitem-overlay"><div class="gitem-label">Kardemummabulle</div><div class="gitem-sub" data-sv="Bageri" data-en="Bakery">Bageri</div></div></a>
+    <a class="gitem" data-cat="interior" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=700&q=80" alt="Kafé interiör"/><div class="gitem-overlay"><div class="gitem-label" data-sv="Interiör" data-en="Interior">Interiör</div><div class="gitem-sub" data-sv="Stämning" data-en="Atmosphere">Stämning</div></div></a>
+    <a class="gitem" data-cat="kaffe" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=700&q=80" alt="Flat White"/><div class="gitem-overlay"><div class="gitem-label">Flat White</div><div class="gitem-sub" data-sv="Drycker" data-en="Drinks">Drycker</div></div></a>
+    <a class="gitem" data-cat="mat" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1525351326368-efbb5cb6814d?w=700&q=80" alt="Avokadosmörgås"/><div class="gitem-overlay"><div class="gitem-label" data-sv="Avokadosmörgås" data-en="Avocado Toast">Avokadosmörgås</div><div class="gitem-sub" data-sv="Frukost" data-en="Breakfast">Frukost</div></div></a>
+    <a class="gitem" data-cat="kaffe" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&q=80" alt="Kaffekorn"/><div class="gitem-overlay"><div class="gitem-label" data-sv="Kaffekorn" data-en="Coffee Beans">Kaffekorn</div><div class="gitem-sub" data-sv="Ursprung" data-en="Origin">Ursprung</div></div></a>
+    <a class="gitem" data-cat="mat" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&q=80" alt="Croissant"/><div class="gitem-overlay"><div class="gitem-label">Croissant au Beurre</div><div class="gitem-sub" data-sv="Bageri" data-en="Bakery">Bageri</div></div></a>
+    <a class="gitem" data-cat="interior" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&q=80" alt="Kafébord"/><div class="gitem-overlay"><div class="gitem-label" data-sv="Bord & Stolar" data-en="Tables & Chairs">Bord & Stolar</div><div class="gitem-sub" data-sv="Interiör" data-en="Interior">Interiör</div></div></a>
+    <a class="gitem" data-cat="mat" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=700&q=80" alt="Granola"/><div class="gitem-overlay"><div class="gitem-label">Granola & Yoghurt</div><div class="gitem-sub" data-sv="Frukost" data-en="Breakfast">Frukost</div></div></a>
+    <a class="gitem" data-cat="kaffe" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=700&q=80" alt="Espresso"/><div class="gitem-overlay"><div class="gitem-label">Espresso</div><div class="gitem-sub" data-sv="Kaffe" data-en="Coffee">Kaffe</div></div></a>
+    <a class="gitem" data-cat="mat" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700&q=80" alt="Vegansk bowl"/><div class="gitem-overlay"><div class="gitem-label" data-sv="Vegansk Bowl" data-en="Vegan Bowl">Vegansk Bowl</div><div class="gitem-sub" data-sv="Lunch" data-en="Lunch">Lunch</div></div></a>
+    <a class="gitem" data-cat="interior" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?w=700&q=80" alt="Interiör detalj"/><div class="gitem-overlay"><div class="gitem-label" data-sv="Detaljer" data-en="Details">Detaljer</div><div class="gitem-sub" data-sv="Interiör" data-en="Interior">Interiör</div></div></a>
+    <a class="gitem" data-cat="kaffe" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1572286258217-215cf0f1ef5e?w=700&q=80" alt="Pour over"/><div class="gitem-overlay"><div class="gitem-label">Pour Over</div><div class="gitem-sub" data-sv="Filterkaffe" data-en="Filter Coffee">Filterkaffe</div></div></a>
+    <a class="gitem" data-cat="mat" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=700&q=80" alt="Ostpaj"/><div class="gitem-overlay"><div class="gitem-label" data-sv="Cheesecake" data-en="Cheesecake">Cheesecake</div><div class="gitem-sub" data-sv="Dessert" data-en="Dessert">Dessert</div></div></a>
+    <a class="gitem" data-cat="interior" onclick="openLightbox(this)"><img src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?w=700&q=80" alt="Kafébänk"/><div class="gitem-overlay"><div class="gitem-label" data-sv="Sidobänk" data-en="Side bench">Sidobänk</div><div class="gitem-sub">Interiör</div></div></a>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt=""/>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand">NORR.</div><p class="footer-tagline" data-sv="En kafeteria för de som uppskattar det välgjorda. Stockholm." data-en="A cafeteria for those who appreciate the well-made. Stockholm.">En kafeteria för de som uppskattar det välgjorda. Stockholm.</p></div>
+      <div><div class="footer-col-title" data-sv="Sidor" data-en="Pages">Sidor</div><ul class="footer-links"><li><a href="index.html" data-sv="Hem" data-en="Home">Hem</a></li><li><a href="menu.html" data-sv="Meny" data-en="Menu">Meny</a></li><li><a href="gallery.html" data-sv="Galleri" data-en="Gallery">Galleri</a></li><li><a href="about.html" data-sv="Om oss" data-en="About">Om oss</a></li><li><a href="reservation.html" data-sv="Boka bord" data-en="Book table">Boka bord</a></li>
+      <li><a href="events.html" data-sv="Evenemang" data-en="Events">Evenemang</a></li><li><a href="contact.html" data-sv="Kontakt" data-en="Contact">Kontakt</a></li></ul></div>
+      <div><div class="footer-col-title" data-sv="Öppettider" data-en="Hours">Öppettider</div><ul class="footer-links"><li><a>Mån–Fre 07–18</a></li><li><a>Lör–Sön 08–17</a></li></ul></div>
+      <div><div class="footer-col-title">Kontakt</div><ul class="footer-links"><li><a>hej@norrsthlm.se</a></li><li><a>@norrsthlm</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><span class="footer-copy" data-sv="© 2025 NORR Kafeteria." data-en="© 2025 NORR Cafeteria.">© 2025 NORR Kafeteria.</span><div class="footer-social"><span class="social-chip">in</span><span class="social-chip">ig</span><span class="social-chip">fb</span></div></div>
+  </footer>
+  <button class="chat-fab" id="chatFab" onclick="toggleChat()">💬</button>
+  <div class="chatbox" id="chatbox">
+    <div class="chat-head"><div class="chat-head-left"><div class="chat-ava">☕</div><div><div class="chat-name-txt">NORR Support</div><div class="chat-online">● Online nu</div></div></div><button class="chat-x" onclick="toggleChat()">✕</button></div>
+    <div class="chat-langbar"><button class="clb active" data-lang="sv" onclick="setChatLang('sv')">SV</button><button class="clb" data-lang="en" onclick="setChatLang('en')">EN</button></div>
+    <div class="chat-msgs" id="chatMsgs"></div><div class="chat-sugs" id="chatSugs"></div>
+    <div class="chat-inrow"><input type="text" class="chat-inp" id="chatInp" placeholder="Skriv ett meddelande..."/><button class="chat-sendbtn" onclick="sendChat()">Skicka</button></div>
+  </div>
+  <script src="shared.js"></script>
+  <script>
+    function filterGallery(cat,btn){
+      document.querySelectorAll('.gfbtn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.gitem').forEach(item=>{
+        if(cat==='all'||item.dataset.cat===cat){item.style.display='block';}
+        else{item.style.display='none';}
+      });
+    }
+    function openLightbox(el){
+      const img=el.querySelector('img');
+      const label=el.querySelector('.gitem-label');
+      document.getElementById('lightboxImg').src=img.src.replace('w=700','w=1400');
+      document.getElementById('lightboxCaption').textContent=label?label.textContent:'';
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow='hidden';
+    }
+    function closeLightbox(){
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow='';
+    }
+    document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeLightbox(); });
+  </script>
+</body>
+</html>
